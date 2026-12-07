@@ -1,0 +1,718 @@
+---
+import SiteSidebar from '../components/SiteSidebar.astro';
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Acerca de · Zora</title>
+    <meta
+      name="description"
+      content="Conoce a Zora: copiloto automotriz abierto y local-first diseñado para devolver el control a los conductores. Prueba el mini chat en vivo y explora la app."
+    />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D0E11" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F7FB" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/brand/zora-mark.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Manrope:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/brand/tokens.css" />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        background-color: var(--zora-canvas);
+        color: var(--zora-on-surface);
+        font-family: var(--zora-font-body);
+        font-size: 16px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+        transition: background-color var(--zora-duration-base) var(--zora-ease-standard),
+                    color var(--zora-duration-base) var(--zora-ease-standard);
+      }
+
+      /* Topbar */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        background: color-mix(in srgb, var(--zora-canvas) 88%, transparent);
+        border-bottom: 1px solid color-mix(in srgb, var(--zora-outline-variant) 45%, transparent);
+      }
+      .topbar-inner {
+        max-width: 920px;
+        margin: 0 auto;
+        padding: 14px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .nav-left {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .menu-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: var(--zora-radius-pill);
+        border: 1px solid color-mix(in srgb, var(--zora-outline-variant) 55%, transparent);
+        background: var(--zora-surface-container);
+        color: var(--zora-on-surface);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+      .back-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: var(--zora-radius-pill);
+        background: var(--zora-surface-container);
+        border: 1px solid color-mix(in srgb, var(--zora-outline-variant) 55%, transparent);
+        color: var(--zora-on-surface);
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .back-pill:hover, .menu-btn:hover { border-color: var(--zora-primary); }
+      .controls { display: inline-flex; align-items: center; gap: 8px; }
+      .ctrl-btn {
+        appearance: none;
+        border: 1px solid color-mix(in srgb, var(--zora-outline-variant) 55%, transparent);
+        background: var(--zora-surface-container);
+        color: var(--zora-on-surface-variant);
+        border-radius: var(--zora-radius-pill);
+        padding: 6px 12px;
+        font-family: var(--zora-font-mono);
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .ctrl-btn:hover, .ctrl-btn[aria-pressed='true'] {
+        color: var(--zora-primary);
+        border-color: var(--zora-primary);
+      }
+
+      /* Main editorial layout */
+      main {
+        max-width: 840px;
+        margin: 0 auto;
+        padding: 52px 20px 88px;
+      }
+      .hero { margin-bottom: 44px; }
+      .brand-row {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+      .brand-mark { width: 34px; height: 34px; }
+      .eyebrow {
+        font-family: var(--zora-font-mono);
+        font-size: var(--zora-text-eyebrow);
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--zora-primary);
+      }
+      h1 {
+        font-family: var(--zora-font-display);
+        font-size: var(--zora-text-display);
+        font-weight: 800;
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+        margin: 0 0 18px;
+        color: var(--zora-on-surface);
+      }
+      .lead {
+        font-size: 18px;
+        line-height: 1.62;
+        color: var(--zora-on-surface-variant);
+        margin: 0 0 24px;
+        max-width: 680px;
+      }
+      .hero-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 22px;
+        border-radius: var(--zora-radius-pill);
+        background: var(--zora-primary-container);
+        color: var(--zora-on-primary-container);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+        border: none;
+        cursor: pointer;
+        box-shadow: var(--zora-shadow-brand-glow);
+      }
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 11px 20px;
+        border-radius: var(--zora-radius-pill);
+        background: var(--zora-surface-container);
+        border: 1px solid color-mix(in srgb, var(--zora-outline-variant) 55%, transparent);
+        color: var(--zora-on-surface);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+      }
+      .btn-secondary:hover { border-color: var(--zora-primary); }
+
+      .section { margin-top: 56px; }
+      .section-label {
+        display: inline-block;
+        font-family: var(--zora-font-mono);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--zora-accent-cyan);
+        margin-bottom: 8px;
+      }
+      h2 {
+        font-family: var(--zora-font-display);
+        font-size: var(--zora-text-h2);
+        font-weight: 700;
+        line-height: 1.2;
+        margin: 0 0 12px;
+        color: var(--zora-on-surface);
+      }
+      p { margin: 0 0 16px; color: var(--zora-on-surface-variant); }
+      p strong { color: var(--zora-on-surface); font-weight: 600; }
+
+      /* Interactive Mini Chat Widget (always on Zora dark instrument stage) */
+      .mini-chat-card {
+        margin-top: 20px;
+        background: #0d0f12;
+        color: #e3e2e6;
+        border-radius: var(--zora-radius-xl);
+        border: 1px solid rgba(209, 188, 255, 0.22);
+        padding: 20px;
+        box-shadow: var(--zora-shadow-elev-2);
+      }
+      .mini-chat-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        flex-wrap: wrap;
+      }
+      .mini-chat-identity {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .mini-chat-eyes {
+        width: 56px;
+        height: 28px;
+        flex-shrink: 0;
+      }
+      .mini-chat-title {
+        font-family: var(--zora-font-display);
+        font-size: 15px;
+        font-weight: 700;
+        color: #e3e2e6;
+      }
+      .mini-chat-status {
+        font-family: var(--zora-font-mono);
+        font-size: 11px;
+        color: #4fe3f2;
+      }
+      .mini-chat-status[data-state='thinking'] { color: #d1bcff; }
+      .mini-chat-open-link {
+        font-size: 13px;
+        font-weight: 600;
+        color: #d1bcff;
+        text-decoration: none;
+      }
+      .mini-chat-open-link:hover { text-decoration: underline; }
+      .mini-chat-messages {
+        min-height: 110px;
+        max-height: 280px;
+        overflow-y: auto;
+        padding: 16px 0;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .mini-msg {
+        max-width: 90%;
+        font-size: 14.5px;
+        line-height: 1.55;
+        white-space: pre-wrap;
+      }
+      .mini-msg.user {
+        align-self: flex-end;
+        background: #25262b;
+        color: #e3e2e6;
+        padding: 9px 14px;
+        border-radius: 16px 16px 4px 16px;
+      }
+      .mini-msg.assistant {
+        align-self: flex-start;
+        color: #e3e2e6;
+      }
+      .mini-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      .mini-chip {
+        appearance: none;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: #171a21;
+        color: #e3e2e6;
+        border-radius: var(--zora-radius-pill);
+        padding: 7px 12px;
+        font-size: 12.5px;
+        cursor: pointer;
+      }
+      .mini-chip:hover { border-color: #4fe3f2; color: #4fe3f2; }
+      .mini-form {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .mini-input {
+        flex: 1;
+        height: 42px;
+        padding: 0 14px;
+        border-radius: var(--zora-radius-pill);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: #1b1b1f;
+        color: #e3e2e6;
+        font-size: 14px;
+        outline: none;
+      }
+      .mini-input:focus { border-color: #d1bcff; }
+      .mini-send {
+        height: 42px;
+        padding: 0 18px;
+        border-radius: var(--zora-radius-pill);
+        border: none;
+        background: #894cff;
+        color: #ffffff;
+        font-size: 13.5px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .mini-send:disabled { opacity: 0.5; cursor: not-allowed; }
+
+      /* Creator Card */
+      .creator-card {
+        margin-top: 20px;
+        background: var(--zora-surface-container);
+        border: 1px solid color-mix(in srgb, var(--zora-outline-variant) 45%, transparent);
+        border-radius: var(--zora-radius-xl);
+        padding: 24px;
+        display: flex;
+        gap: 20px;
+        align-items: flex-start;
+        flex-wrap: wrap;
+      }
+      .creator-avatar {
+        width: 52px;
+        height: 52px;
+        border-radius: 16px;
+        background: var(--zora-gradient-core);
+        color: #ffffff;
+        font-family: var(--zora-font-display);
+        font-weight: 800;
+        font-size: 18px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .creator-body { flex: 1; min-width: 240px; }
+      .creator-body h3 {
+        font-family: var(--zora-font-display);
+        font-size: 18px;
+        margin: 0 0 4px;
+        color: var(--zora-on-surface);
+      }
+      .creator-role {
+        font-size: 13px;
+        color: var(--zora-primary);
+        font-weight: 600;
+        margin: 0 0 10px;
+      }
+      .pill-links {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+      }
+      .pill-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 14px;
+        border-radius: var(--zora-radius-pill);
+        border: 1px solid color-mix(in srgb, var(--zora-outline-variant) 55%, transparent);
+        background: var(--zora-surface-container-low);
+        color: var(--zora-on-surface);
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 500;
+      }
+      .pill-link:hover { border-color: var(--zora-primary); color: var(--zora-primary); }
+
+      /* Sidebar overrides for editorial page */
+      .site-sidebar-backdrop {
+        position: fixed; inset: 0; background: rgba(0, 0, 0, 0.56);
+        opacity: 0; pointer-events: none; transition: opacity 220ms ease; z-index: 40;
+      }
+      .site-sidebar-backdrop.is-open { opacity: 1; pointer-events: auto; }
+      .site-sidebar {
+        position: fixed; top: 0; bottom: 0; left: 0; width: min(300px, 86vw);
+        background: var(--zora-surface); border-right: 1px solid color-mix(in srgb, var(--zora-outline-variant) 55%, transparent);
+        z-index: 50; display: flex; flex-direction: column;
+        transform: translateX(-100%); transition: transform 240ms cubic-bezier(0.2, 0, 0, 1);
+      }
+      .site-sidebar.is-open { transform: translateX(0); }
+      .sidebar-top { display: flex; align-items: center; justify-content: space-between; padding: 16px; border-bottom: 1px solid color-mix(in srgb, var(--zora-outline-variant) 40%, transparent); }
+      .sidebar-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--zora-on-surface); text-decoration: none; font-family: var(--zora-font-display); font-weight: 700; }
+      .sidebar-icon-btn { width: 32px; height: 32px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--zora-outline-variant) 55%, transparent); background: transparent; color: var(--zora-on-surface-variant); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+      .sidebar-scroll { flex: 1; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+      .sidebar-nav { display: flex; flex-direction: column; gap: 4px; }
+      .sidebar-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; color: var(--zora-on-surface-variant); text-decoration: none; font-size: 14px; font-weight: 500; }
+      .sidebar-item:hover, .sidebar-item.is-active { background: var(--zora-surface-container-low); color: var(--zora-on-surface); }
+      .sidebar-group { margin-top: 12px; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--zora-outline-variant) 40%, transparent); display: flex; flex-direction: column; gap: 4px; }
+      .sidebar-group-title { font-family: var(--zora-font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--zora-on-surface-variant); padding: 0 12px 4px; }
+      .sidebar-ext { margin-left: auto; opacity: 0.6; }
+      .sidebar-footer { padding: 14px 16px; border-top: 1px solid color-mix(in srgb, var(--zora-outline-variant) 40%, transparent); }
+      .sidebar-note { margin: 0; font-size: 12px; color: var(--zora-on-surface-variant); }
+
+      footer {
+        max-width: 840px;
+        margin: 0 auto;
+        padding: 24px 20px 48px;
+        border-top: 1px solid color-mix(in srgb, var(--zora-outline-variant) 40%, transparent);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        color: var(--zora-on-surface-variant);
+        font-size: 13px;
+      }
+      .footer-brand { display: inline-flex; align-items: center; gap: 8px; color: var(--zora-on-surface); font-weight: 600; }
+      .footer-brand img { width: 18px; height: 18px; }
+
+      [data-lang='en'] .lang-es { display: none; }
+      [data-lang='es'] .lang-en { display: none; }
+    </style>
+  </head>
+  <body data-lang="es">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="nav-left">
+          <button
+            type="button"
+            class="menu-btn"
+            data-open-sidebar
+            aria-label="Abrir menú de navegación"
+            aria-expanded="false"
+          >
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="3" ry="3"></rect>
+              <line x1="9" y1="3" x2="9" y2="21"></line>
+            </svg>
+          </button>
+          <a class="back-pill" href="/">
+            <span aria-hidden="true">&larr;</span>
+            <span class="lang-es">Volver a Zora</span>
+            <span class="lang-en">Back to Zora</span>
+          </a>
+        </div>
+        <div class="controls">
+          <button id="lang-toggle" class="ctrl-btn" type="button">ES -&gt; EN</button>
+          <button id="theme-toggle" class="ctrl-btn" type="button">AUTO</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="brand-row">
+          <img class="brand-mark" src="/brand/zora-mark.svg" alt="Zora" />
+          <span class="eyebrow">
+            <span class="lang-es">ACERCA DE ZORA · OPEN SOURCE</span>
+            <span class="lang-en">ABOUT ZORA · OPEN SOURCE</span>
+          </span>
+        </div>
+        <h1>
+          <span class="lang-es">Un copiloto automotriz que está de tu lado.</span>
+          <span class="lang-en">An automotive copilot that stands on your side.</span>
+        </h1>
+        <p class="lead">
+          <span class="lang-es">Zora nace con la idea de devolver el control a los conductores: claridad mecánica sin cajas negras, historial de mantenimiento local en tu dispositivo y orientación honesta impulsada por Gemma 4.</span>
+          <span class="lang-en">Zora was born to give control back to drivers: clear mechanical guidance without black boxes, a local-first maintenance vault on your device, and honest assistance powered by Gemma 4.</span>
+        </p>
+        <div class="hero-actions">
+          <a href="/" class="btn-primary">
+            <span class="lang-es">Abrir Zora ahora &rarr;</span>
+            <span class="lang-en">Open Zora now &rarr;</span>
+          </a>
+          <a href="/manifesto" class="btn-secondary">
+            <span class="lang-es">Leer el Manifiesto</span>
+            <span class="lang-en">Read the Manifesto</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Live Interactive Mini Chat -->
+      <section class="section" id="mini-chat">
+        <span class="section-label">
+          <span class="lang-es">PRUÉBALO AQUÍ</span>
+          <span class="lang-en">TRY IT LIVE</span>
+        </span>
+        <h2>
+          <span class="lang-es">Pregúntale algo a Zora ahora mismo</span>
+          <span class="lang-en">Ask Zora something right now</span>
+        </h2>
+        <p class="lang-es">Este mini chat corre conectado a <strong>Gemma 4</strong> igual que la app principal. Haz una prueba rápida o abre la experiencia completa con Garaje Vault y análisis de fotos.</p>
+        <p class="lang-en">This mini chat connects live to <strong>Gemma 4</strong> just like the main app. Try a quick question here or open the full experience with Garage Vault and photo analysis.</p>
+
+        <div class="mini-chat-card">
+          <div class="mini-chat-header">
+            <div class="mini-chat-identity">
+              <svg class="mini-chat-eyes" viewBox="0 0 120 60" fill="none" aria-hidden="true">
+                <path id="mini-eye-l" d="M22 44 A16 16 0 1 1 45 44" stroke="#4FE3F2" stroke-width="5.5" stroke-linecap="round" />
+                <path id="mini-eye-r" d="M75 44 A16 16 0 1 1 98 44" stroke="#4FE3F2" stroke-width="5.5" stroke-linecap="round" />
+              </svg>
+              <div>
+                <div class="mini-chat-title">Zora Copilot</div>
+                <div id="mini-status" class="mini-chat-status" data-state="idle">En reposo · Gemma 4</div>
+              </div>
+            </div>
+            <a href="/" class="mini-chat-open-link">
+              <span class="lang-es">Abrir app completa &rarr;</span>
+              <span class="lang-en">Open full app &rarr;</span>
+            </a>
+          </div>
+
+          <div id="mini-messages" class="mini-chat-messages" aria-live="polite">
+            <div class="mini-msg assistant lang-es">Hola. Cuéntame qué síntoma o duda tienes con tu auto y te doy pasos claros sin tecnicismos innecesarios.</div>
+            <div class="mini-msg assistant lang-en">Hi. Tell me what symptom or maintenance question you have and I will give you clear next steps without unnecessary jargon.</div>
+          </div>
+
+          <div class="mini-chips">
+            <button type="button" class="mini-chip" data-mini-prompt="¿Cada cuántos kilómetros debo cambiar el aceite sintético 0W-20?">
+              <span class="lang-es">Intervalo de aceite 0W-20</span>
+              <span class="lang-en">0W-20 oil change interval</span>
+            </button>
+            <button type="button" class="mini-chip" data-mini-prompt="Se encendió el testigo de presión de llantas. ¿Qué reviso primero?">
+              <span class="lang-es">Testigo de presión de llantas</span>
+              <span class="lang-en">Tire pressure light on</span>
+            </button>
+            <button type="button" class="mini-chip" data-mini-prompt="¿Cuándo conviene una refacción usada de yonke vs una nueva?">
+              <span class="lang-es">Refacción nueva vs. usada</span>
+              <span class="lang-en">New vs. salvage part</span>
+            </button>
+          </div>
+
+          <form id="mini-chat-form" class="mini-form">
+            <input
+              id="mini-chat-input"
+              class="mini-input"
+              type="text"
+              placeholder="Escribe una pregunta rápida sobre tu auto..."
+              autocomplete="off"
+            />
+            <button id="mini-chat-send" class="mini-send" type="submit">
+              <span class="lang-es">Enviar</span>
+              <span class="lang-en">Send</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Creator & Open Source -->
+      <section class="section" id="creador">
+        <span class="section-label">
+          <span class="lang-es">QUIÉN ESTÁ DETRÁS</span>
+          <span class="lang-en">WHO BUILDS ZORA</span>
+        </span>
+        <h2>
+          <span class="lang-es">Construido en abierto</span>
+          <span class="lang-en">Built in the open</span>
+        </h2>
+
+        <div class="creator-card">
+          <div class="creator-avatar" aria-hidden="true">JM</div>
+          <div class="creator-body">
+            <h3>Jesús Daniel Medina Cruz</h3>
+            <p class="creator-role">
+              <span class="lang-es">Creador de Zora Community</span>
+              <span class="lang-en">Creator of Zora Community</span>
+            </p>
+            <p class="lang-es">Ingeniero de software enfocado en Kotlin Multiplatform, diseño de sistemas y productos de inteligencia artificial <em>local-first</em> que respetan la privacidad y autonomía del usuario.</p>
+            <p class="lang-en">Software engineer focused on Kotlin Multiplatform, design systems, and <em>local-first</em> AI products that respect user privacy and autonomy.</p>
+            <div class="pill-links">
+              <a href="https://jesusdmedinac.com" class="pill-link" target="_blank" rel="noopener noreferrer">jesusdmedinac.com &#8599;</a>
+              <a href="https://github.com/jesusdmedinac/zora-community" class="pill-link" target="_blank" rel="noopener noreferrer">GitHub (Apache-2.0) &#8599;</a>
+              <a href="/manifesto" class="pill-link">
+                <span class="lang-es">Manifiesto</span>
+                <span class="lang-en">Manifesto</span>
+              </a>
+              <a href="/" class="pill-link">
+                <span class="lang-es">Abrir Zora</span>
+                <span class="lang-en">Open Zora</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-brand">
+        <img src="/brand/zora-mark.svg" alt="" />
+        <span>Zora Community</span>
+      </div>
+      <span class="lang-es">Apache-2.0 · Copiloto automotriz local-first</span>
+      <span class="lang-en">Apache-2.0 · Local-First Automotive Copilot</span>
+    </footer>
+
+    <SiteSidebar currentPath="/acerca-de" />
+
+    <script is:inline>
+      (function () {
+        const root = document.documentElement;
+        const body = document.body;
+        const langBtn = document.getElementById('lang-toggle');
+        const themeBtn = document.getElementById('theme-toggle');
+        const urlLang = new URLSearchParams(window.location.search).get('lang');
+        const savedLang = localStorage.getItem('zora_lang');
+        const initialLang = urlLang === 'en' || urlLang === 'es' ? urlLang : savedLang === 'en' ? 'en' : 'es';
+
+        function applyLang(lang) {
+          body.setAttribute('data-lang', lang);
+          root.setAttribute('lang', lang);
+          localStorage.setItem('zora_lang', lang);
+          langBtn.textContent = lang === 'es' ? 'ES -> EN' : 'EN -> ES';
+        }
+
+        const modes = ['auto', 'dark', 'light'];
+        let themeMode = localStorage.getItem('zora_theme') || 'auto';
+        function applyTheme(mode) {
+          themeMode = mode;
+          if (mode === 'auto') root.removeAttribute('data-theme');
+          else root.setAttribute('data-theme', mode);
+          localStorage.setItem('zora_theme', mode);
+          themeBtn.textContent = mode.toUpperCase();
+          themeBtn.setAttribute('aria-pressed', mode !== 'auto' ? 'true' : 'false');
+        }
+
+        applyLang(initialLang);
+        applyTheme(themeMode);
+        langBtn.addEventListener('click', () => applyLang(body.getAttribute('data-lang') === 'es' ? 'en' : 'es'));
+        themeBtn.addEventListener('click', () => applyTheme(modes[(modes.indexOf(themeMode) + 1) % modes.length]));
+
+        // Mini interactive chat powered by live POST /api/chat (Gemma 4)
+        const form = document.getElementById('mini-chat-form');
+        const input = document.getElementById('mini-chat-input');
+        const sendBtn = document.getElementById('mini-chat-send');
+        const messagesEl = document.getElementById('mini-messages');
+        const statusEl = document.getElementById('mini-status');
+        const eyeL = document.getElementById('mini-eye-l');
+        const eyeR = document.getElementById('mini-eye-r');
+        const miniHistory = [];
+        let miniBusy = false;
+
+        function setMiniEyes(thinking) {
+          const stroke = thinking ? '#8A4DFF' : '#4FE3F2';
+          eyeL.setAttribute('stroke', stroke);
+          eyeR.setAttribute('stroke', stroke);
+          statusEl.setAttribute('data-state', thinking ? 'thinking' : 'idle');
+          statusEl.textContent = thinking ? 'Pensando · Gemma 4' : 'En reposo · Gemma 4';
+        }
+
+        function appendMini(role, text) {
+          const div = document.createElement('div');
+          div.className = 'mini-msg ' + role;
+          div.textContent = text;
+          messagesEl.appendChild(div);
+          messagesEl.scrollTop = messagesEl.scrollHeight;
+        }
+
+        async function sendMini(raw) {
+          const text = raw.trim();
+          if (!text || miniBusy) return;
+          miniBusy = true;
+          sendBtn.disabled = true;
+          input.value = '';
+          appendMini('user', text);
+          miniHistory.push({ role: 'user', text });
+          setMiniEyes(true);
+
+          try {
+            const res = await fetch('/api/chat', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                message: text,
+                history: miniHistory.slice(-6, -1),
+                memories: [],
+                vehicleName: 'Tu vehículo',
+              }),
+            });
+            const data = await res.json();
+            const reply = (res.ok && data.reply)
+              ? data.reply
+              : 'No pude conectarme en este momento. Puedes probar también en la app completa.';
+            appendMini('assistant', reply);
+            miniHistory.push({ role: 'assistant', text: reply });
+          } catch {
+            appendMini('assistant', 'No pude conectarme en este momento. Intenta de nuevo en unos segundos.');
+          } finally {
+            setMiniEyes(false);
+            miniBusy = false;
+            sendBtn.disabled = false;
+          }
+        }
+
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          sendMini(input.value);
+        });
+
+        document.querySelectorAll('[data-mini-prompt]').forEach((btn) => {
+          btn.addEventListener('click', () => sendMini(btn.getAttribute('data-mini-prompt') || ''));
+        });
+      })();
+    </script>
+  </body>
+</html>

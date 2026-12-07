@@ -3,9 +3,10 @@ import type { TranslationDictionary } from '../i18n/translations';
 
 interface Props {
   t: TranslationDictionary;
+  lang?: 'es' | 'en';
 }
 
-const { t } = Astro.props;
+const { t, lang = 'es' } = Astro.props;
 ---
 
 <section class="cross-border-section">
@@ -28,14 +29,18 @@ const { t } = Astro.props;
     <div class="corridor-map-card titanium-card">
       <div class="map-badge">
         <span class="led-diode led-emerald"></span>
-        <span class="map-title">CORREDOR LOGÍSTICO BINACIONAL</span>
+        <span class="map-title">
+          {lang === 'es' ? 'CORREDOR LOGÍSTICO BINACIONAL' : 'BINATIONAL LOGISTICS CORRIDOR'}
+        </span>
       </div>
 
       <div class="map-visual">
         <div class="border-line-box">
           <span class="country-label">CALIFORNIA / SAN DIEGO</span>
           <div class="border-divider">
-            <span class="border-text">FRONTERA INTERNACIONAL</span>
+            <span class="border-text">
+              {lang === 'es' ? 'FRONTERA INTERNACIONAL' : 'INTERNATIONAL BORDER'}
+            </span>
           </div>
           <span class="country-label country-label-mx">BAJA CALIFORNIA / TIJUANA</span>
         </div>
@@ -59,7 +64,11 @@ const { t } = Astro.props;
       </div>
 
       <div class="map-footer">
-        <span class="footer-stat">Tiempo de Cruce &amp; Entrega: Menos de 4 horas en zona fronteriza</span>
+        <span class="footer-stat">
+          {lang === 'es'
+            ? 'Tiempo de Cruce & Entrega: Menos de 4 horas en zona fronteriza'
+            : 'Crossing & Delivery Time: Under 4 hours across the border zone'}
+        </span>
       </div>
     </div>
 

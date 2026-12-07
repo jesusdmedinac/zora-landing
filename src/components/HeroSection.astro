@@ -382,17 +382,22 @@ const { t } = Astro.props;
   const chips = document.querySelectorAll('.search-chip');
   const input = document.getElementById('hero-search-input') as HTMLInputElement | null;
   const form = document.getElementById('hero-search-form') as HTMLFormElement | null;
-  const simResult = document.getElementById('search-sim-result');
-  const simQueryText = document.getElementById('sim-query-text');
-  const simDiagText = document.getElementById('sim-diag-text');
+
+  function launchCopilot(query: string) {
+    const clean = query.trim();
+    if (!clean) {
+      window.location.href = '/';
+      return;
+    }
+    window.location.href = `/?q=${encodeURIComponent(clean)}`;
+  }
 
   chips.forEach((chip) => {
     chip.addEventListener('click', () => {
       const query = chip.getAttribute('data-query');
       if (input && query) {
         input.value = query;
-        input.focus();
-        runSimulation(query);
+        launchCopilot(query);
       }
     });
   });
@@ -400,17 +405,7 @@ const { t } = Astro.props;
   if (form) {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      if (input && input.value.trim().length > 0) {
-        runSimulation(input.value.trim());
-      }
+      launchCopilot(input?.value ?? '');
     });
-  }
-
-  function runSimulation(query: string) {
-    if (simResult && simQueryText && simDiagText) {
-      simResult.style.display = 'block';
-      simQueryText.textContent = `Búsqueda: "${query}"`;
-      simDiagText.textContent = `Número de parte OEM y equivalencias calculadas con éxito para tu modelo.`;
-    }
   }
 </script>
