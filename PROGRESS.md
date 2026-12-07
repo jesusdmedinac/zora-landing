@@ -28,4 +28,12 @@ Living checklist for the pure automotive bilingual landing page for `zora.jesusd
 ## Milestone 3: Page Assembly, Client Interactivity & Verification
 - [x] Scenario: Assemble full bilingual page in `src/pages/index.astro` and `src/pages/en/index.astro`
 - [x] Scenario: Verify production build (`npm run build`) with zero errors
-- [ ] Scenario: Start background preview / dev server and inspect user feedback
+- [x] Scenario: Start background preview / dev server and inspect user feedback
+
+---
+
+## Milestone 4: App-First Zora Web, Gemma 4 & Editorial Alignment (`docs/features/02_app_first_zora_web_gemma4.feature`)
+- [x] Scenario: Land directly into the App-First Zora Copilot with living ZoraCharacter SVG & pure-sine audio
+- [x] Scenario: Chat with Gemma 4 (`POST /api/chat`) and persist maintenance memories in IndexedDB Garage Vault
+- [x] Scenario: Read the bilingual Manifesto (`/manifesto`) with automatic Dark and Light OS theme detection
+- [x] Scenario: Explore the aligned editorial About page (`/acerca-de`) with live Gemma 4 mini chat and `/en/` redirect

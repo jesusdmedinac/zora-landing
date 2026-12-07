@@ -14,18 +14,18 @@ const currentLangLabel = lang === 'es' ? 'ES' : 'EN';
 
 <header class="top-nav-wrapper">
   <nav class="top-nav" aria-label="Main Navigation">
-    <!-- Brand / Origami Emblem -->
-    <a href="#" class="brand-link" aria-label="Zora Home">
-      <img src="/images/zora-transparent.svg" alt="Zora Logo" width="28" height="28" class="brand-logo" />
+    <!-- Brand / Origami Emblem -> back to Copilot App -->
+    <a href="/" class="brand-link" aria-label="Zora Home">
+      <img src="/brand/zora-mark.svg" alt="Zora Logo" width="28" height="28" class="brand-logo" />
       <span class="brand-name">ZORA</span>
       <span class="brand-sub">COPILOT &amp; YONKES</span>
     </a>
 
     <!-- Navigation Links -->
     <div class="nav-links">
+      <a href="/" class="nav-link">{lang === 'es' ? 'Copiloto IA' : 'AI Copilot'}</a>
+      <a href="/manifesto" class="nav-link">{lang === 'es' ? 'Manifiesto' : 'Manifesto'}</a>
       <a href="#como-funciona" class="nav-link">{t.nav.howItWorks}</a>
-      <a href="#licitacion" class="nav-link">{t.nav.reverseBidding}</a>
-      <a href="#experiencia" class="nav-link">{t.nav.virtualGarage}</a>
       <a href="#para-yonkes" class="nav-link nav-link-yard">{t.nav.forYonkes}</a>
     </div>
 
@@ -43,9 +43,9 @@ const currentLangLabel = lang === 'es' ? 'ES' : 'EN';
         <span class="lang-inactive">{otherLangLabel}</span>
       </button>
 
-      <!-- Primary Action -->
-      <a href="#buscar" class="btn-primary nav-cta">
-        <span>{t.nav.searchCTA}</span>
+      <!-- Primary Action -> Open Live Copilot -->
+      <a href="/" class="btn-primary nav-cta">
+        <span>{lang === 'es' ? 'Abrir Copiloto' : 'Open Copilot'}</span>
       </a>
     </div>
   </nav>
@@ -177,6 +177,7 @@ const currentLangLabel = lang === 'es' ? 'ES' : 'EN';
     padding: 0 18px;
     min-height: 40px;
     font-size: 0.85rem;
+    white-space: nowrap;
   }
 
   @media (max-width: 860px) {

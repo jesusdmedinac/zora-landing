@@ -1,109 +1,201 @@
 ---
-import '../styles/global.css';
-import AmbientShaderCanvas from '../components/AmbientShaderCanvas.astro';
-import TopNav from '../components/TopNav.astro';
-import HeroSection from '../components/HeroSection.astro';
-import TwoAgentArchitecture from '../components/TwoAgentArchitecture.astro';
-import CopilotPhoneMockup from '../components/CopilotPhoneMockup.astro';
-import InverseBiddingWorkflow from '../components/InverseBiddingWorkflow.astro';
-import YonkeRadarSection from '../components/YonkeRadarSection.astro';
-import CrossBorderSection from '../components/CrossBorderSection.astro';
-import TrustAndVerification from '../components/TrustAndVerification.astro';
-import FooterSection from '../components/FooterSection.astro';
-import { translations } from '../i18n/translations';
-
-const lang = 'es';
-const t = translations[lang];
+import SiteSidebar from '../components/SiteSidebar.astro';
+import ZoraStage from '../components/ZoraStage.astro';
+import '../styles/zora-app.css';
 ---
-
 <!doctype html>
 <html lang="es">
   <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="generator" content={Astro.generator} />
-
-    <title>Zora | Copiloto de IA Automotriz & Red de Yonkes en Tiempo Real</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Zora · Copiloto automotriz local-first</title>
     <meta
       name="description"
-      content="Encuentra refacciones garantizadas para tu auto sin recorrer la ciudad. Copiloto de IA para diagnóstico y licitación inversa en tiempo real con yonkes certificados en Tijuana y San Diego."
+      content="Zora nace con la idea de devolver el control a los conductores. Orientación mecánica clara, Garaje Vault local y análisis multimodal con Gemma 4."
     />
-
-    <!-- Open Graph -->
-    <meta property="og:title" content="Zora | Copiloto Automotriz & Red de Yonkes" />
-    <meta
-      property="og:description"
-      content="Licitación inversa y diagnóstico de refacciones por IA. Conectamos conductores con deshuesaderos y recicladores certificados en la frontera Tijuana - San Diego."
+    <meta name="theme-color" content="#0D0E11" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/brand/zora-mark.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Manrope:wght@700;800&display=swap"
+      rel="stylesheet"
     />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://zora.jesusdmedinac.com" />
-    <meta property="og:image" content="https://zora.jesusdmedinac.com/images/zora-dark.png" />
-
-    <!-- Schema.org Structured Data -->
-    <script type="application/ld+json" is:inline>
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "WebApplication",
-            "@id": "https://zora.jesusdmedinac.com/#app",
-            "name": "Zora Automotive Marketplace & AI Copilot",
-            "url": "https://zora.jesusdmedinac.com",
-            "applicationCategory": "AutomotiveApplication",
-            "operatingSystem": "Android, iOS, Web",
-            "description": "AI-powered automotive marketplace connecting drivers with certified salvage yards across the US-Mexico border corridor via reverse bidding."
-          },
-          {
-            "@type": "Organization",
-            "@id": "https://zora.jesusdmedinac.com/#organization",
-            "name": "Zora",
-            "url": "https://zora.jesusdmedinac.com",
-            "logo": "https://zora.jesusdmedinac.com/images/zora-transparent.svg",
-            "founder": {
-              "@type": "Person",
-              "name": "Jesús Daniel Medina Cruz",
-              "url": "https://jesusdmedinac.com"
-            }
-          }
-        ]
-      }
-    </script>
   </head>
   <body>
-    <!-- WebGL Ambient Glow Background -->
-    <AmbientShaderCanvas />
+    <main class="app-shell" id="app-shell">
+      <header class="top-bar">
+        <div class="brand-group">
+          <button
+            type="button"
+            class="sidebar-toggle-btn"
+            data-open-sidebar
+            aria-label="Abrir menú de navegación"
+            aria-expanded="false"
+            title="Menú"
+          >
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="3" ry="3"></rect>
+              <line x1="9" y1="3" x2="9" y2="21"></line>
+            </svg>
+          </button>
+          <img src="/brand/zora-mark.svg" alt="" class="brand-icon" width="22" height="22" />
+          <span class="brand-name">Zora</span>
+          <span class="state-pill" id="state-pill" data-state="idle">
+            <span class="state-dot" aria-hidden="true"></span>
+            <span id="state-name">En reposo</span>
+          </span>
+        </div>
 
-    <!-- Top Navigation -->
-    <TopNav t={t} lang={lang} />
+        <div class="top-actions">
+          <button
+            type="button"
+            class="icon-btn"
+            id="sound-btn"
+            aria-pressed="true"
+            aria-label="Activar o silenciar sonidos de Zora"
+            title="Sonido"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+          </button>
 
-    <!-- Main Content Container -->
-    <main class="page-container">
-      <HeroSection t={t} />
-      <TwoAgentArchitecture t={t} />
-      <CopilotPhoneMockup t={t} />
-      <InverseBiddingWorkflow t={t} />
-      <YonkeRadarSection t={t} />
-      <CrossBorderSection t={t} />
-      <TrustAndVerification t={t} />
+          <button type="button" class="icon-btn" id="vault-btn" aria-label="Abrir Garaje Vault local">
+            <span>Vault</span>
+            <span class="vault-badge" id="vault-badge">0</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="stage-wrapper" aria-label="Zora">
+        <ZoraStage />
+      </section>
+
+      <section class="chat-stream" id="chat-stream" aria-live="polite">
+        <div class="empty-intro" id="empty-intro">
+          <p class="greeting-text">
+            Hola. Soy Zora — tu copiloto automotriz. ¿Qué necesitas revisar hoy en tu auto?
+          </p>
+          <p class="greeting-sub">
+            Sin cajas negras ni alarmas innecesarias. Tu historial vive local en tu navegador.
+          </p>
+
+          <div class="starter-grid">
+            <button
+              type="button"
+              class="starter-chip"
+              data-starter="text"
+              data-prompt="El volante vibra cuando freno en carretera. ¿Qué debería revisar primero?"
+            >
+              El volante vibra al frenar
+            </button>
+            <button
+              type="button"
+              class="starter-chip"
+              data-starter="text"
+              data-prompt="Mi motor hace un tic-tic ligero en ralentí. ¿Qué causas comunes tiene?"
+            >
+              Ruido de tic-tic en ralentí
+            </button>
+            <button type="button" class="starter-chip accent" data-starter="photo">
+              Analizar foto de testigo o pieza
+            </button>
+            <button
+              type="button"
+              class="starter-chip"
+              data-starter="text"
+              data-prompt="Hoy le hice cambio de aceite sintético y filtro a mi Civic 2018. Guárdalo en mi garaje."
+            >
+              Registrar servicio en mi garaje
+            </button>
+          </div>
+
+          <a href="/manifesto" class="intro-manifesto-link">Lee el manifiesto de Zora →</a>
+        </div>
+
+        <div id="messages-list"></div>
+      </section>
+
+      <footer class="composer-area">
+        <div class="image-preview-bar" id="image-preview-bar">
+          <img id="image-preview-thumb" class="image-preview-thumb" alt="Vista previa" />
+          <span class="image-preview-label">Foto lista para analizar con Zora</span>
+          <button type="button" class="remove-img-btn" id="remove-img-btn" aria-label="Quitar foto">×</button>
+        </div>
+
+        <div class="composer-pill">
+          <input type="file" id="image-input" accept="image/*" hidden />
+          <button
+            type="button"
+            class="attach-btn"
+            id="attach-btn"
+            aria-label="Adjuntar foto de testigo o pieza"
+            title="Adjuntar foto"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="3" ry="3"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+          </button>
+
+          <textarea
+            id="composer-input"
+            class="composer-input"
+            rows="1"
+            placeholder="Pregunta algo o sube una foto..."
+          ></textarea>
+
+          <button type="button" class="send-btn" id="send-btn" aria-label="Enviar mensaje">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+      </footer>
     </main>
 
-    <!-- Footer & CTA -->
-    <FooterSection t={t} />
+    <SiteSidebar currentPath="/" />
 
-    <!-- Client-Side Language Switch Navigation -->
+    <div class="vault-backdrop" id="vault-backdrop" aria-hidden="true"></div>
+    <aside class="vault-drawer" id="vault-drawer" aria-hidden="true" aria-label="Garaje Vault local">
+      <div class="vault-header">
+        <strong>Garaje Vault (Local)</strong>
+        <button type="button" class="sidebar-icon-btn" id="close-vault-btn" aria-label="Cerrar Vault">×</button>
+      </div>
+      <div class="vault-body">
+        <p class="sidebar-note">
+          Tus datos viven únicamente en IndexedDB de este navegador. Puedes exportarlos o borrarlos en cualquier momento.
+        </p>
+        <div class="vault-vehicle-box">
+          <input
+            type="text"
+            id="vault-vehicle-input"
+            class="vault-vehicle-input"
+            placeholder="Ej. Honda Civic 2018 2.0L"
+          />
+          <button type="button" class="icon-btn" id="save-vehicle-btn">Guardar</button>
+        </div>
+        <div id="vault-memories-list"></div>
+      </div>
+      <div class="vault-footer">
+        <div class="vault-actions">
+          <button type="button" id="export-vault-btn">Exportar JSON</button>
+          <button type="button" id="clear-vault-btn" class="danger">Borrar datos</button>
+        </div>
+      </div>
+    </aside>
+
     <script>
-      const langBtn = document.getElementById('lang-toggle-btn');
-      if (langBtn) {
-        langBtn.addEventListener('click', () => {
-          const current = langBtn.getAttribute('data-lang');
-          if (current === 'es') {
-            window.location.href = '/en/';
-          } else {
-            window.location.href = '/';
-          }
-        });
-      }
+      import { initZoraApp } from '../scripts/zora-app';
+      void initZoraApp();
     </script>
   </body>
 </html>
