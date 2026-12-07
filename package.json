@@ -12,6 +12,8 @@
     "astro": "ASTRO_TELEMETRY_DISABLED=1 astro"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "^14.4.10",
+    "@google/genai": "^3.7.0",
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.3.3",
     "tailwindcss": "^4.3.3"

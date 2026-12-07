@@ -1,0 +1,112 @@
+---
+interface Props {
+  currentPath?: string;
+}
+const { currentPath = '/' } = Astro.props;
+---
+<div class="site-sidebar-backdrop" id="site-sidebar-backdrop" aria-hidden="true"></div>
+
+<aside class="site-sidebar" id="site-sidebar" aria-hidden="true" aria-label="Navegación de Zora">
+  <div class="sidebar-top">
+    <a href="/" class="sidebar-brand">
+      <img src="/brand/zora-mark.svg" alt="" width="24" height="24" />
+      <span>Zora</span>
+    </a>
+    <button
+      type="button"
+      class="sidebar-icon-btn"
+      id="close-site-sidebar"
+      aria-label="Cerrar menú"
+      title="Cerrar menú"
+    >
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+
+  <div class="sidebar-scroll">
+    <nav class="sidebar-nav" aria-label="Principal">
+      <a
+        href="/"
+        class:list={['sidebar-item', 'sidebar-item-primary', { 'is-active': currentPath === '/' }]}
+        aria-current={currentPath === '/' ? 'page' : undefined}
+      >
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span>Conversar con Zora</span>
+      </a>
+
+      <a
+        href="/manifesto"
+        class:list={['sidebar-item', { 'is-active': currentPath === '/manifesto' }]}
+        aria-current={currentPath === '/manifesto' ? 'page' : undefined}
+      >
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+        <span>Manifiesto</span>
+      </a>
+
+      <a
+        href="/acerca-de"
+        class:list={['sidebar-item', { 'is-active': currentPath === '/acerca-de' }]}
+        aria-current={currentPath === '/acerca-de' ? 'page' : undefined}
+      >
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        <span>Acerca de Zora</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-group">
+      <span class="sidebar-group-title">Código abierto y App nativa</span>
+      <a
+        href="https://github.com/jesusdmedinac/zora-community"
+        class="sidebar-item"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+          <line x1="12" y1="18" x2="12.01" y2="18"></line>
+        </svg>
+        <span>Android / iOS / GitHub</span>
+        <span class="sidebar-ext" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="sidebar-footer">
+    <p class="sidebar-note">Local-first · Tu garaje vive en tu navegador.</p>
+  </div>
+</aside>
+
+<script>
+  const sidebar = document.getElementById('site-sidebar');
+  const backdrop = document.getElementById('site-sidebar-backdrop');
+  const closeBtn = document.getElementById('close-site-sidebar');
+  const openers = document.querySelectorAll('[data-open-sidebar]');
+
+  function setSidebar(open: boolean) {
+    if (!sidebar || !backdrop) return;
+    sidebar.classList.toggle('is-open', open);
+    backdrop.classList.toggle('is-open', open);
+    sidebar.setAttribute('aria-hidden', String(!open));
+    backdrop.setAttribute('aria-hidden', String(!open));
+    openers.forEach((btn) => btn.setAttribute('aria-expanded', String(open)));
+  }
+
+  openers.forEach((btn) => btn.addEventListener('click', () => setSidebar(true)));
+  closeBtn?.addEventListener('click', () => setSidebar(false));
+  backdrop?.addEventListener('click', () => setSidebar(false));
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setSidebar(false);
+  });
+</script>
