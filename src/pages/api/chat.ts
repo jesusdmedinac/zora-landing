@@ -8,8 +8,13 @@ export const prerender = false;
 const VALID_STATES = new Set<ZoraReplyState>(['idle', 'happy', 'curious', 'attention', 'sleeping']);
 const VALID_REACTIONS = new Set<ZoraReaction>(['none', 'celebrate', 'remember', 'attention']);
 const VALID_CATEGORIES = new Set<GarageCategory>(['VEHICLE', 'MAINTENANCE', 'SYMPTOM']);
+const ALLOWED_IMAGE_MIMES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 const DEFAULT_MODEL = 'gemma-4-26b-a4b-it';
 const MAX_IMAGE_BASE64_LEN = 2_000_000;
+const MAX_MESSAGE_CHARS = 2000;
+const MAX_HISTORY_TURN_CHARS = 2000;
+const MAX_MEMORY_CHARS = 120;
+const MAX_VEHICLE_NAME_CHARS = 60;
 
 const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000;
 const RATE_LIMIT_MAX = 40;
@@ -17,6 +22,13 @@ const rateBuckets = new Map<string, number[]>();
 
 function checkRateLimit(ip: string): boolean {
   const now = Date.now();
+  if (rateBuckets.size > 500) {
+    for (const [key, timestamps] of rateBuckets) {
+      const active = timestamps.filter((ts) => now - ts < RATE_LIMIT_WINDOW_MS);
+      if (active.length === 0) rateBuckets.delete(key);
+      else rateBuckets.set(key, active);
+    }
+  }
   const list = (rateBuckets.get(ip) ?? []).filter((ts) => now - ts < RATE_LIMIT_WINDOW_MS);
   if (list.length >= RATE_LIMIT_MAX) {
     rateBuckets.set(ip, list);
@@ -160,6 +172,20 @@ export const POST: APIRoute = async ({ request }) => {
     });
   }
 
+  if (userMessage.length > MAX_MESSAGE_CHARS) {
+    return new Response(JSON.stringify({ error: 'El mensaje supera el límite permitido.' }), {
+      status: 400,
+      headers,
+    });
+  }
+
+  if (hasImage && body.image && !ALLOWED_IMAGE_MIMES.has(body.image.mimeType)) {
+    return new Response(JSON.stringify({ error: 'Formato de imagen no soportado.' }), {
+      status: 400,
+      headers,
+    });
+  }
+
   if (body.image?.base64 && body.image.base64.length > MAX_IMAGE_BASE64_LEN) {
     return new Response(JSON.stringify({ error: 'La imagen supera el tamaño máximo permitido.' }), {
       status: 400,
@@ -167,17 +193,28 @@ export const POST: APIRoute = async ({ request }) => {
     });
   }
 
-  const systemInstruction = buildZoraSystemPrompt(
-    Array.isArray(body.memories) ? body.memories.slice(0, 12) : [],
-    (body.vehicleName ?? 'Tu vehículo').trim() || 'Tu vehículo',
-  );
+  const sanitizedMemories: GarageMemory[] = Array.isArray(body.memories)
+    ? body.memories
+        .slice(0, 12)
+        .filter((m) => m && typeof m.content === 'string' && VALID_CATEGORIES.has(m.category))
+        .map((m) => ({
+          ...m,
+          content: m.content.trim().slice(0, MAX_MEMORY_CHARS),
+        }))
+    : [];
+
+  const vehicleName =
+    (body.vehicleName ?? 'Tu vehículo').trim().slice(0, MAX_VEHICLE_NAME_CHARS) || 'Tu vehículo';
+
+  const systemInstruction = buildZoraSystemPrompt(sanitizedMemories, vehicleName);
 
   const contents: Content[] = [];
   for (const turn of (body.history ?? []).slice(-8)) {
-    if (!turn.text?.trim()) continue;
+    const cleanTurn = typeof turn?.text === 'string' ? turn.text.trim().slice(0, MAX_HISTORY_TURN_CHARS) : '';
+    if (!cleanTurn) continue;
     contents.push({
       role: turn.role === 'assistant' ? 'model' : 'user',
-      parts: [{ text: turn.text.trim() }],
+      parts: [{ text: cleanTurn }],
     });
   }
 
@@ -214,7 +251,10 @@ export const POST: APIRoute = async ({ request }) => {
     const parsed = parseZoraReply(rawText);
     return new Response(JSON.stringify({ ...parsed, model }), { status: 200, headers });
   } catch (err) {
-    const msg = err instanceof Error ? err.message : String(err);
-    return new Response(JSON.stringify({ error: msg }), { status: 502, headers });
+    console.error('[api/chat] upstream error:', err);
+    return new Response(
+      JSON.stringify({ error: 'Servicio de IA temporalmente no disponible. Intenta de nuevo.' }),
+      { status: 502, headers },
+    );
   }
 };

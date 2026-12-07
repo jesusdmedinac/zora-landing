@@ -529,15 +529,30 @@ import SiteSidebar from '../components/SiteSidebar.astro';
           </div>
 
           <div class="mini-chips">
-            <button type="button" class="mini-chip" data-mini-prompt="¿Cada cuántos kilómetros debo cambiar el aceite sintético 0W-20?">
+            <button
+              type="button"
+              class="mini-chip"
+              data-mini-prompt-es="¿Cada cuántos kilómetros debo cambiar el aceite sintético 0W-20?"
+              data-mini-prompt-en="How often should I change 0W-20 synthetic motor oil?"
+            >
               <span class="lang-es">Intervalo de aceite 0W-20</span>
               <span class="lang-en">0W-20 oil change interval</span>
             </button>
-            <button type="button" class="mini-chip" data-mini-prompt="Se encendió el testigo de presión de llantas. ¿Qué reviso primero?">
+            <button
+              type="button"
+              class="mini-chip"
+              data-mini-prompt-es="Se encendió el testigo de presión de llantas. ¿Qué reviso primero?"
+              data-mini-prompt-en="My tire pressure warning light came on. What should I check first?"
+            >
               <span class="lang-es">Testigo de presión de llantas</span>
               <span class="lang-en">Tire pressure light on</span>
             </button>
-            <button type="button" class="mini-chip" data-mini-prompt="¿Cuándo conviene una refacción usada de yonke vs una nueva?">
+            <button
+              type="button"
+              class="mini-chip"
+              data-mini-prompt-es="¿Cuándo conviene una refacción usada de yonke vs una nueva?"
+              data-mini-prompt-en="When is a used salvage part worth it versus buying a new OEM part?"
+            >
               <span class="lang-es">Refacción nueva vs. usada</span>
               <span class="lang-en">New vs. salvage part</span>
             </button>
@@ -618,11 +633,46 @@ import SiteSidebar from '../components/SiteSidebar.astro';
         const savedLang = localStorage.getItem('zora_lang');
         const initialLang = urlLang === 'en' || urlLang === 'es' ? urlLang : savedLang === 'en' ? 'en' : 'es';
 
+        // Mini interactive chat powered by live POST /api/chat (Gemma 4)
+        const form = document.getElementById('mini-chat-form');
+        const input = document.getElementById('mini-chat-input');
+        const sendBtn = document.getElementById('mini-chat-send');
+        const messagesEl = document.getElementById('mini-messages');
+        const statusEl = document.getElementById('mini-status');
+        const eyeL = document.getElementById('mini-eye-l');
+        const eyeR = document.getElementById('mini-eye-r');
+        const miniHistory = [];
+        let miniBusy = false;
+
+        function isEnglish() {
+          return body.getAttribute('data-lang') === 'en';
+        }
+
+        function setMiniEyes(thinking) {
+          const stroke = thinking ? '#8A4DFF' : '#4FE3F2';
+          eyeL.setAttribute('stroke', stroke);
+          eyeR.setAttribute('stroke', stroke);
+          statusEl.setAttribute('data-state', thinking ? 'thinking' : 'idle');
+          if (isEnglish()) {
+            statusEl.textContent = thinking ? 'Thinking · Gemma 4' : 'Idle · Gemma 4';
+          } else {
+            statusEl.textContent = thinking ? 'Pensando · Gemma 4' : 'En reposo · Gemma 4';
+          }
+        }
+
+        function syncMiniLang() {
+          input.placeholder = isEnglish()
+            ? 'Ask a quick question about your car...'
+            : 'Escribe una pregunta rápida sobre tu auto...';
+          setMiniEyes(miniBusy);
+        }
+
         function applyLang(lang) {
           body.setAttribute('data-lang', lang);
           root.setAttribute('lang', lang);
           localStorage.setItem('zora_lang', lang);
           langBtn.textContent = lang === 'es' ? 'ES -> EN' : 'EN -> ES';
+          syncMiniLang();
         }
 
         const modes = ['auto', 'dark', 'light'];
@@ -640,25 +690,6 @@ import SiteSidebar from '../components/SiteSidebar.astro';
         applyTheme(themeMode);
         langBtn.addEventListener('click', () => applyLang(body.getAttribute('data-lang') === 'es' ? 'en' : 'es'));
         themeBtn.addEventListener('click', () => applyTheme(modes[(modes.indexOf(themeMode) + 1) % modes.length]));
-
-        // Mini interactive chat powered by live POST /api/chat (Gemma 4)
-        const form = document.getElementById('mini-chat-form');
-        const input = document.getElementById('mini-chat-input');
-        const sendBtn = document.getElementById('mini-chat-send');
-        const messagesEl = document.getElementById('mini-messages');
-        const statusEl = document.getElementById('mini-status');
-        const eyeL = document.getElementById('mini-eye-l');
-        const eyeR = document.getElementById('mini-eye-r');
-        const miniHistory = [];
-        let miniBusy = false;
-
-        function setMiniEyes(thinking) {
-          const stroke = thinking ? '#8A4DFF' : '#4FE3F2';
-          eyeL.setAttribute('stroke', stroke);
-          eyeR.setAttribute('stroke', stroke);
-          statusEl.setAttribute('data-state', thinking ? 'thinking' : 'idle');
-          statusEl.textContent = thinking ? 'Pensando · Gemma 4' : 'En reposo · Gemma 4';
-        }
 
         function appendMini(role, text) {
           const div = document.createElement('div');
@@ -709,8 +740,11 @@ import SiteSidebar from '../components/SiteSidebar.astro';
           sendMini(input.value);
         });
 
-        document.querySelectorAll('[data-mini-prompt]').forEach((btn) => {
-          btn.addEventListener('click', () => sendMini(btn.getAttribute('data-mini-prompt') || ''));
+        document.querySelectorAll('[data-mini-prompt-es]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const attr = isEnglish() ? 'data-mini-prompt-en' : 'data-mini-prompt-es';
+            sendMini(btn.getAttribute(attr) || '');
+          });
         });
       })();
     </script>

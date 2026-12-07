@@ -79,6 +79,7 @@ export async function initZoraApp(): Promise<void> {
   let activeVehicle = await getActiveVehicle();
   let pendingImage: CompressedImage | null = null;
   let busy = false;
+  let idleResetTimer: number | undefined;
 
   if (vaultVehicleInput) vaultVehicleInput.value = activeVehicle;
 
@@ -223,6 +224,10 @@ export async function initZoraApp(): Promise<void> {
     if (busy || (!text && !pendingImage)) return;
 
     busy = true;
+    if (idleResetTimer !== undefined) {
+      window.clearTimeout(idleResetTimer);
+      idleResetTimer = undefined;
+    }
     sendBtn!.disabled = true;
     const imagePayload = pendingImage ? { mimeType: pendingImage.mimeType, base64: pendingImage.base64 } : null;
     const displayText = text || 'Analiza esta foto de mi auto.';
@@ -286,7 +291,8 @@ export async function initZoraApp(): Promise<void> {
         engine.triggerReaction(data.reaction);
       }
       if (data.state && data.state !== 'idle') {
-        setTimeout(() => {
+        idleResetTimer = window.setTimeout(() => {
+          idleResetTimer = undefined;
           if (!busy) engine.setState('idle');
         }, 4500);
       }
