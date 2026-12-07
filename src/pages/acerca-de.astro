@@ -256,10 +256,12 @@ import SiteSidebar from '../components/SiteSidebar.astro';
       }
       .mini-chat-open-link:hover { text-decoration: underline; }
       .mini-chat-messages {
-        min-height: 110px;
+        min-height: 100px;
         max-height: 280px;
         overflow-y: auto;
-        padding: 16px 0;
+        padding: 16px 0 18px;
+        margin-bottom: 14px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
         display: flex;
         flex-direction: column;
         gap: 12px;
@@ -387,32 +389,6 @@ import SiteSidebar from '../components/SiteSidebar.astro';
         font-weight: 500;
       }
       .pill-link:hover { border-color: var(--zora-primary); color: var(--zora-primary); }
-
-      /* Sidebar overrides for editorial page */
-      .site-sidebar-backdrop {
-        position: fixed; inset: 0; background: rgba(0, 0, 0, 0.56);
-        opacity: 0; pointer-events: none; transition: opacity 220ms ease; z-index: 40;
-      }
-      .site-sidebar-backdrop.is-open { opacity: 1; pointer-events: auto; }
-      .site-sidebar {
-        position: fixed; top: 0; bottom: 0; left: 0; width: min(300px, 86vw);
-        background: var(--zora-surface); border-right: 1px solid color-mix(in srgb, var(--zora-outline-variant) 55%, transparent);
-        z-index: 50; display: flex; flex-direction: column;
-        transform: translateX(-100%); transition: transform 240ms cubic-bezier(0.2, 0, 0, 1);
-      }
-      .site-sidebar.is-open { transform: translateX(0); }
-      .sidebar-top { display: flex; align-items: center; justify-content: space-between; padding: 16px; border-bottom: 1px solid color-mix(in srgb, var(--zora-outline-variant) 40%, transparent); }
-      .sidebar-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--zora-on-surface); text-decoration: none; font-family: var(--zora-font-display); font-weight: 700; }
-      .sidebar-icon-btn { width: 32px; height: 32px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--zora-outline-variant) 55%, transparent); background: transparent; color: var(--zora-on-surface-variant); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
-      .sidebar-scroll { flex: 1; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
-      .sidebar-nav { display: flex; flex-direction: column; gap: 4px; }
-      .sidebar-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; color: var(--zora-on-surface-variant); text-decoration: none; font-size: 14px; font-weight: 500; }
-      .sidebar-item:hover, .sidebar-item.is-active { background: var(--zora-surface-container-low); color: var(--zora-on-surface); }
-      .sidebar-group { margin-top: 12px; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--zora-outline-variant) 40%, transparent); display: flex; flex-direction: column; gap: 4px; }
-      .sidebar-group-title { font-family: var(--zora-font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--zora-on-surface-variant); padding: 0 12px 4px; }
-      .sidebar-ext { margin-left: auto; opacity: 0.6; }
-      .sidebar-footer { padding: 14px 16px; border-top: 1px solid color-mix(in srgb, var(--zora-outline-variant) 40%, transparent); }
-      .sidebar-note { margin: 0; font-size: 12px; color: var(--zora-on-surface-variant); }
 
       footer {
         max-width: 840px;
@@ -563,7 +539,7 @@ import SiteSidebar from '../components/SiteSidebar.astro';
               id="mini-chat-input"
               class="mini-input"
               type="text"
-              placeholder="Escribe una pregunta rápida sobre tu auto..."
+              placeholder="Pregunta sobre tu auto..."
               autocomplete="off"
             />
             <button id="mini-chat-send" class="mini-send" type="submit">
@@ -661,9 +637,13 @@ import SiteSidebar from '../components/SiteSidebar.astro';
         }
 
         function syncMiniLang() {
-          input.placeholder = isEnglish()
-            ? 'Ask a quick question about your car...'
-            : 'Escribe una pregunta rápida sobre tu auto...';
+          const en = isEnglish();
+          document.title = en ? 'About · Zora' : 'Acerca de · Zora';
+          const menuBtn = document.querySelector('[data-open-sidebar]');
+          if (menuBtn) {
+            menuBtn.setAttribute('aria-label', en ? 'Open navigation menu' : 'Abrir menú de navegación');
+          }
+          input.placeholder = en ? 'Ask about your car...' : 'Pregunta sobre tu auto...';
           setMiniEyes(miniBusy);
         }
 

@@ -88,6 +88,130 @@ const { currentPath = '/' } = Astro.props;
   </div>
 </aside>
 
+<style>
+  .site-sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.56);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 220ms ease;
+    z-index: 40;
+  }
+  .site-sidebar-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .site-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(300px, 86vw);
+    background: var(--zora-surface, #131316);
+    color: var(--zora-on-surface, #e3e2e6);
+    border-right: 1px solid color-mix(in srgb, var(--zora-outline-variant, #494552) 55%, transparent);
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(-100%);
+    transition: transform 240ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  .site-sidebar.is-open {
+    transform: translateX(0);
+  }
+  .sidebar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+    border-bottom: 1px solid color-mix(in srgb, var(--zora-outline-variant, #494552) 40%, transparent);
+  }
+  .sidebar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--zora-on-surface, #e3e2e6);
+    text-decoration: none;
+    font-family: var(--zora-font-display, 'Manrope', sans-serif);
+    font-weight: 700;
+  }
+  .sidebar-icon-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    border: 1px solid color-mix(in srgb, var(--zora-outline-variant, #494552) 55%, transparent);
+    background: transparent;
+    color: var(--zora-on-surface-variant, #cbc4d4);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .sidebar-icon-btn:hover {
+    border-color: var(--zora-primary, #d1bcff);
+    color: var(--zora-on-surface, #e3e2e6);
+  }
+  .sidebar-scroll {
+    flex: 1;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+  }
+  .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    color: var(--zora-on-surface-variant, #cbc4d4);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .sidebar-item:hover,
+  .sidebar-item.is-active {
+    background: var(--zora-surface-container-low, #1b1b1f);
+    color: var(--zora-on-surface, #e3e2e6);
+  }
+  .sidebar-group {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid color-mix(in srgb, var(--zora-outline-variant, #494552) 40%, transparent);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .sidebar-group-title {
+    font-family: var(--zora-font-mono, 'JetBrains Mono', monospace);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--zora-on-surface-variant, #cbc4d4);
+    padding: 0 12px 4px;
+  }
+  .sidebar-ext {
+    margin-left: auto;
+    opacity: 0.6;
+  }
+  .sidebar-footer {
+    padding: 14px 16px;
+    border-top: 1px solid color-mix(in srgb, var(--zora-outline-variant, #494552) 40%, transparent);
+  }
+  .sidebar-note {
+    margin: 0;
+    font-size: 12px;
+    color: var(--zora-on-surface-variant, #cbc4d4);
+  }
+</style>
+
 <script>
   const sidebar = document.getElementById('site-sidebar');
   const backdrop = document.getElementById('site-sidebar-backdrop');
