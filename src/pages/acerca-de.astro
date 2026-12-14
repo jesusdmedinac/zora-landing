@@ -1,5 +1,6 @@
 ---
 import SiteSidebar from '../components/SiteSidebar.astro';
+import { MiniChat } from '../components/react/MiniChat';
 ---
 <!doctype html>
 <html lang="es">
@@ -207,129 +208,6 @@ import SiteSidebar from '../components/SiteSidebar.astro';
       p { margin: 0 0 16px; color: var(--zora-on-surface-variant); }
       p strong { color: var(--zora-on-surface); font-weight: 600; }
 
-      /* Interactive Mini Chat Widget (always on Zora dark instrument stage) */
-      .mini-chat-card {
-        margin-top: 20px;
-        background: #0d0f12;
-        color: #e3e2e6;
-        border-radius: var(--zora-radius-xl);
-        border: 1px solid rgba(209, 188, 255, 0.22);
-        padding: 20px;
-        box-shadow: var(--zora-shadow-elev-2);
-      }
-      .mini-chat-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        padding-bottom: 14px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        flex-wrap: wrap;
-      }
-      .mini-chat-identity {
-        display: inline-flex;
-        align-items: center;
-        gap: 12px;
-      }
-      .mini-chat-eyes {
-        width: 56px;
-        height: 28px;
-        flex-shrink: 0;
-      }
-      .mini-chat-title {
-        font-family: var(--zora-font-display);
-        font-size: 15px;
-        font-weight: 700;
-        color: #e3e2e6;
-      }
-      .mini-chat-status {
-        font-family: var(--zora-font-mono);
-        font-size: 11px;
-        color: #4fe3f2;
-      }
-      .mini-chat-status[data-state='thinking'] { color: #d1bcff; }
-      .mini-chat-open-link {
-        font-size: 13px;
-        font-weight: 600;
-        color: #d1bcff;
-        text-decoration: none;
-      }
-      .mini-chat-open-link:hover { text-decoration: underline; }
-      .mini-chat-messages {
-        min-height: 100px;
-        max-height: 280px;
-        overflow-y: auto;
-        padding: 16px 0 18px;
-        margin-bottom: 14px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-      }
-      .mini-msg {
-        max-width: 90%;
-        font-size: 14.5px;
-        line-height: 1.55;
-        white-space: pre-wrap;
-      }
-      .mini-msg.user {
-        align-self: flex-end;
-        background: #25262b;
-        color: #e3e2e6;
-        padding: 9px 14px;
-        border-radius: 16px 16px 4px 16px;
-      }
-      .mini-msg.assistant {
-        align-self: flex-start;
-        color: #e3e2e6;
-      }
-      .mini-chips {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-bottom: 12px;
-      }
-      .mini-chip {
-        appearance: none;
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        background: #171a21;
-        color: #e3e2e6;
-        border-radius: var(--zora-radius-pill);
-        padding: 7px 12px;
-        font-size: 12.5px;
-        cursor: pointer;
-      }
-      .mini-chip:hover { border-color: #4fe3f2; color: #4fe3f2; }
-      .mini-form {
-        display: flex;
-        gap: 8px;
-        align-items: center;
-      }
-      .mini-input {
-        flex: 1;
-        height: 42px;
-        padding: 0 14px;
-        border-radius: var(--zora-radius-pill);
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        background: #1b1b1f;
-        color: #e3e2e6;
-        font-size: 14px;
-        outline: none;
-      }
-      .mini-input:focus { border-color: #d1bcff; }
-      .mini-send {
-        height: 42px;
-        padding: 0 18px;
-        border-radius: var(--zora-radius-pill);
-        border: none;
-        background: #894cff;
-        color: #ffffff;
-        font-size: 13.5px;
-        font-weight: 600;
-        cursor: pointer;
-      }
-      .mini-send:disabled { opacity: 0.5; cursor: not-allowed; }
-
       /* Creator Card */
       .creator-card {
         margin-top: 20px;
@@ -481,73 +359,7 @@ import SiteSidebar from '../components/SiteSidebar.astro';
         <p class="lang-es">Este mini chat corre conectado a <strong>Gemma 4</strong> igual que la app principal. Haz una prueba rápida o abre la experiencia completa con Garaje Vault y análisis de fotos.</p>
         <p class="lang-en">This mini chat connects live to <strong>Gemma 4</strong> just like the main app. Try a quick question here or open the full experience with Garage Vault and photo analysis.</p>
 
-        <div class="mini-chat-card">
-          <div class="mini-chat-header">
-            <div class="mini-chat-identity">
-              <svg class="mini-chat-eyes" viewBox="0 0 120 60" fill="none" aria-hidden="true">
-                <path id="mini-eye-l" d="M22 44 A16 16 0 1 1 45 44" stroke="#4FE3F2" stroke-width="5.5" stroke-linecap="round" />
-                <path id="mini-eye-r" d="M75 44 A16 16 0 1 1 98 44" stroke="#4FE3F2" stroke-width="5.5" stroke-linecap="round" />
-              </svg>
-              <div>
-                <div class="mini-chat-title">Zora Copilot</div>
-                <div id="mini-status" class="mini-chat-status" data-state="idle">En reposo · Gemma 4</div>
-              </div>
-            </div>
-            <a href="/" class="mini-chat-open-link">
-              <span class="lang-es">Abrir app completa &rarr;</span>
-              <span class="lang-en">Open full app &rarr;</span>
-            </a>
-          </div>
-
-          <div id="mini-messages" class="mini-chat-messages" aria-live="polite">
-            <div class="mini-msg assistant lang-es">Hola. Cuéntame qué síntoma o duda tienes con tu auto y te doy pasos claros sin tecnicismos innecesarios.</div>
-            <div class="mini-msg assistant lang-en">Hi. Tell me what symptom or maintenance question you have and I will give you clear next steps without unnecessary jargon.</div>
-          </div>
-
-          <div class="mini-chips">
-            <button
-              type="button"
-              class="mini-chip"
-              data-mini-prompt-es="¿Cada cuántos kilómetros debo cambiar el aceite sintético 0W-20?"
-              data-mini-prompt-en="How often should I change 0W-20 synthetic motor oil?"
-            >
-              <span class="lang-es">Intervalo de aceite 0W-20</span>
-              <span class="lang-en">0W-20 oil change interval</span>
-            </button>
-            <button
-              type="button"
-              class="mini-chip"
-              data-mini-prompt-es="Se encendió el testigo de presión de llantas. ¿Qué reviso primero?"
-              data-mini-prompt-en="My tire pressure warning light came on. What should I check first?"
-            >
-              <span class="lang-es">Testigo de presión de llantas</span>
-              <span class="lang-en">Tire pressure light on</span>
-            </button>
-            <button
-              type="button"
-              class="mini-chip"
-              data-mini-prompt-es="¿Cuándo conviene una refacción usada de yonke vs una nueva?"
-              data-mini-prompt-en="When is a used salvage part worth it versus buying a new OEM part?"
-            >
-              <span class="lang-es">Refacción nueva vs. usada</span>
-              <span class="lang-en">New vs. salvage part</span>
-            </button>
-          </div>
-
-          <form id="mini-chat-form" class="mini-form">
-            <input
-              id="mini-chat-input"
-              class="mini-input"
-              type="text"
-              placeholder="Pregunta sobre tu auto..."
-              autocomplete="off"
-            />
-            <button id="mini-chat-send" class="mini-send" type="submit">
-              <span class="lang-es">Enviar</span>
-              <span class="lang-en">Send</span>
-            </button>
-          </form>
-        </div>
+        <MiniChat client:load />
       </section>
 
       <!-- Creator & Open Source -->
@@ -609,50 +421,17 @@ import SiteSidebar from '../components/SiteSidebar.astro';
         const savedLang = localStorage.getItem('zora_lang');
         const initialLang = urlLang === 'en' || urlLang === 'es' ? urlLang : savedLang === 'en' ? 'en' : 'es';
 
-        // Mini interactive chat powered by live POST /api/chat (Gemma 4)
-        const form = document.getElementById('mini-chat-form');
-        const input = document.getElementById('mini-chat-input');
-        const sendBtn = document.getElementById('mini-chat-send');
-        const messagesEl = document.getElementById('mini-messages');
-        const statusEl = document.getElementById('mini-status');
-        const eyeL = document.getElementById('mini-eye-l');
-        const eyeR = document.getElementById('mini-eye-r');
-        const miniHistory = [];
-        let miniBusy = false;
-
-        function isEnglish() {
-          return body.getAttribute('data-lang') === 'en';
-        }
-
-        function setMiniEyes(thinking) {
-          const stroke = thinking ? '#8A4DFF' : '#4FE3F2';
-          eyeL.setAttribute('stroke', stroke);
-          eyeR.setAttribute('stroke', stroke);
-          statusEl.setAttribute('data-state', thinking ? 'thinking' : 'idle');
-          if (isEnglish()) {
-            statusEl.textContent = thinking ? 'Thinking · Gemma 4' : 'Idle · Gemma 4';
-          } else {
-            statusEl.textContent = thinking ? 'Pensando · Gemma 4' : 'En reposo · Gemma 4';
-          }
-        }
-
-        function syncMiniLang() {
-          const en = isEnglish();
-          document.title = en ? 'About · Zora' : 'Acerca de · Zora';
-          const menuBtn = document.querySelector('[data-open-sidebar]');
-          if (menuBtn) {
-            menuBtn.setAttribute('aria-label', en ? 'Open navigation menu' : 'Abrir menú de navegación');
-          }
-          input.placeholder = en ? 'Ask about your car...' : 'Pregunta sobre tu auto...';
-          setMiniEyes(miniBusy);
-        }
-
         function applyLang(lang) {
           body.setAttribute('data-lang', lang);
           root.setAttribute('lang', lang);
           localStorage.setItem('zora_lang', lang);
           langBtn.textContent = lang === 'es' ? 'ES -> EN' : 'EN -> ES';
-          syncMiniLang();
+          const en = lang === 'en';
+          document.title = en ? 'About · Zora' : 'Acerca de · Zora';
+          const menuBtn = document.querySelector('[data-open-sidebar]');
+          if (menuBtn) {
+            menuBtn.setAttribute('aria-label', en ? 'Open navigation menu' : 'Abrir menú de navegación');
+          }
         }
 
         const modes = ['auto', 'dark', 'light'];
@@ -670,62 +449,6 @@ import SiteSidebar from '../components/SiteSidebar.astro';
         applyTheme(themeMode);
         langBtn.addEventListener('click', () => applyLang(body.getAttribute('data-lang') === 'es' ? 'en' : 'es'));
         themeBtn.addEventListener('click', () => applyTheme(modes[(modes.indexOf(themeMode) + 1) % modes.length]));
-
-        function appendMini(role, text) {
-          const div = document.createElement('div');
-          div.className = 'mini-msg ' + role;
-          div.textContent = text;
-          messagesEl.appendChild(div);
-          messagesEl.scrollTop = messagesEl.scrollHeight;
-        }
-
-        async function sendMini(raw) {
-          const text = raw.trim();
-          if (!text || miniBusy) return;
-          miniBusy = true;
-          sendBtn.disabled = true;
-          input.value = '';
-          appendMini('user', text);
-          miniHistory.push({ role: 'user', text });
-          setMiniEyes(true);
-
-          try {
-            const res = await fetch('/api/chat', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                message: text,
-                history: miniHistory.slice(-6, -1),
-                memories: [],
-                vehicleName: 'Tu vehículo',
-              }),
-            });
-            const data = await res.json();
-            const reply = (res.ok && data.reply)
-              ? data.reply
-              : 'No pude conectarme en este momento. Puedes probar también en la app completa.';
-            appendMini('assistant', reply);
-            miniHistory.push({ role: 'assistant', text: reply });
-          } catch {
-            appendMini('assistant', 'No pude conectarme en este momento. Intenta de nuevo en unos segundos.');
-          } finally {
-            setMiniEyes(false);
-            miniBusy = false;
-            sendBtn.disabled = false;
-          }
-        }
-
-        form.addEventListener('submit', (e) => {
-          e.preventDefault();
-          sendMini(input.value);
-        });
-
-        document.querySelectorAll('[data-mini-prompt-es]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const attr = isEnglish() ? 'data-mini-prompt-en' : 'data-mini-prompt-es';
-            sendMini(btn.getAttribute(attr) || '');
-          });
-        });
       })();
     </script>
   </body>
