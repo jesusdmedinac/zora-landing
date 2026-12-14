@@ -1,0 +1,39 @@
+<svg width="1000" height="1000" viewBox="0 0 1000 1000" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Zora brand mark">
+  <title>Zora Brand Mark</title>
+  <g transform="translate(-228.125 -118)">
+    <path d="M728 631L1184.4 1084.75H271.605L728 631Z" fill="url(#zora_spectrum_0)"/>
+    <path d="M1198.07 627.899L1198.01 1075.15L750.823 627.963L1198.07 627.899Z" fill="url(#zora_spectrum_1)"/>
+    <path d="M728.251 605L271.856 151.25H1184.65L728.251 605Z" fill="url(#zora_spectrum_2)"/>
+    <path d="M258.181 608.101L258.245 160.853L705.429 608.037L258.181 608.101Z" fill="url(#zora_spectrum_3)"/>
+  </g>
+  <defs>
+    <linearGradient id="zora_spectrum_0" x1="201" y1="631" x2="1255" y2="631" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8A4DFF"/>
+      <stop offset="0.25" stop-color="#A732FD"/>
+      <stop offset="0.5" stop-color="#CD00EC"/>
+      <stop offset="0.75" stop-color="#E200C1"/>
+      <stop offset="1" stop-color="#ED158A"/>
+    </linearGradient>
+    <linearGradient id="zora_spectrum_1" x1="939.888" y1="369.718" x2="1456.25" y2="886.081" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8A4DFF"/>
+      <stop offset="0.25" stop-color="#A732FD"/>
+      <stop offset="0.5" stop-color="#CD00EC"/>
+      <stop offset="0.75" stop-color="#E200C1"/>
+      <stop offset="1" stop-color="#ED158A"/>
+    </linearGradient>
+    <linearGradient id="zora_spectrum_2" x1="1255.25" y1="605" x2="201.251" y2="605" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8A4DFF"/>
+      <stop offset="0.25" stop-color="#A732FD"/>
+      <stop offset="0.5" stop-color="#CD00EC"/>
+      <stop offset="0.75" stop-color="#E200C1"/>
+      <stop offset="1" stop-color="#ED158A"/>
+    </linearGradient>
+    <linearGradient id="zora_spectrum_3" x1="516.363" y1="866.282" x2="0" y2="349.919" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8A4DFF"/>
+      <stop offset="0.25" stop-color="#A732FD"/>
+      <stop offset="0.5" stop-color="#CD00EC"/>
+      <stop offset="0.75" stop-color="#E200C1"/>
+      <stop offset="1" stop-color="#ED158A"/>
+    </linearGradient>
+  </defs>
+</svg>
