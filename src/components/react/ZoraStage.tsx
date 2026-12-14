@@ -11,10 +11,11 @@ export interface ZoraStageHandle {
 interface ZoraStageProps {
   ref?: Ref<ZoraStageHandle>;
   soundEnabled: boolean;
+  compact?: boolean;
   onStateChange?: (state: ZoraCharacterState) => void;
 }
 
-export function ZoraStage({ ref, soundEnabled, onStateChange }: ZoraStageProps) {
+export function ZoraStage({ ref, soundEnabled, compact = false, onStateChange }: ZoraStageProps) {
   const leftPathRef = useRef<SVGPathElement | null>(null);
   const rightPathRef = useRef<SVGPathElement | null>(null);
   const engineRef = useRef<ZoraCharacterEngine | null>(null);
@@ -33,7 +34,43 @@ export function ZoraStage({ ref, soundEnabled, onStateChange }: ZoraStageProps) 
     engine.start();
     engineRef.current = engine;
 
-    return () => {
+    if (compact) {
+    return (
+      <div
+        className="zora-stage-compact"
+        role="button"
+        tabIndex={0}
+        aria-label="Zora · Toca para saludar"
+        onClick={() => engineRef.current?.triggerTap()}
+        onKeyDown={handleKeyDown}
+      >
+        <svg
+          className="mini-chat-eyes"
+          viewBox="0 0 260 116"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path
+            ref={leftPathRef}
+            stroke="#4FE3F2"
+            strokeWidth="12"
+            strokeLinecap="round"
+            fill="none"
+          />
+          <path
+            ref={rightPathRef}
+            stroke="#4FE3F2"
+            strokeWidth="12"
+            strokeLinecap="round"
+            fill="none"
+          />
+        </svg>
+      </div>
+    );
+  }
+
+  return () => {
       engine.stop();
       engineRef.current = null;
     };
@@ -59,6 +96,42 @@ export function ZoraStage({ ref, soundEnabled, onStateChange }: ZoraStageProps) 
       engineRef.current?.triggerTap();
     }
   };
+
+  if (compact) {
+    return (
+      <div
+        className="zora-stage-compact"
+        role="button"
+        tabIndex={0}
+        aria-label="Zora · Toca para saludar"
+        onClick={() => engineRef.current?.triggerTap()}
+        onKeyDown={handleKeyDown}
+      >
+        <svg
+          className="mini-chat-eyes"
+          viewBox="0 0 260 116"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path
+            ref={leftPathRef}
+            stroke="#4FE3F2"
+            strokeWidth="12"
+            strokeLinecap="round"
+            fill="none"
+          />
+          <path
+            ref={rightPathRef}
+            stroke="#4FE3F2"
+            strokeWidth="12"
+            strokeLinecap="round"
+            fill="none"
+          />
+        </svg>
+      </div>
+    );
+  }
 
   return (
     <section className="stage-wrapper" aria-label="Zora">

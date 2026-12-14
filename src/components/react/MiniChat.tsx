@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import type { ZoraApiReply, ZoraCharacterState } from '../../lib/types';
+import { STATE_LABELS } from '../../lib/zora-character';
 import '../../styles/mini-chat.css';
+import { ZoraStage, type ZoraStageHandle } from './ZoraStage';
 
 interface MiniTurn {
   id: string;
@@ -13,6 +16,16 @@ interface QuickChip {
   promptEs: string;
   promptEn: string;
 }
+
+const STATE_LABELS_EN: Record<ZoraCharacterState, string> = {
+  idle: 'Idle',
+  thinking: 'Thinking',
+  happy: 'Happy',
+  curious: 'Curious',
+  attention: 'Attention',
+  voice: 'Voice Mode',
+  sleeping: 'Sleeping',
+};
 
 const QUICK_CHIPS: QuickChip[] = [
   {
@@ -40,7 +53,12 @@ export function MiniChat() {
   const [turns, setTurns] = useState<MiniTurn[]>([]);
   const [inputValue, setInputValue] = useState('');
   const [busy, setBusy] = useState(false);
+  const [characterState, setCharacterState] = useState<ZoraCharacterState>('idle');
+
+  const stageRef = useRef<ZoraStageHandle | null>(null);
   const messagesRef = useRef<HTMLDivElement | null>(null);
+  const busyRef = useRef(false);
+  const idleResetTimerRef = useRef<number | undefined>(undefined);
 
   useEffect(() => {
     const readLang = (): 'es' | 'en' =>
@@ -59,6 +77,14 @@ export function MiniChat() {
   }, []);
 
   useEffect(() => {
+    return () => {
+      if (idleResetTimerRef.current !== undefined) {
+        window.clearTimeout(idleResetTimerRef.current);
+      }
+    };
+  }, []);
+
+  useEffect(() => {
     const el = messagesRef.current;
     if (el) {
       el.scrollTop = el.scrollHeight;
@@ -67,14 +93,20 @@ export function MiniChat() {
 
   const sendMini = async (raw: string) => {
     const text = raw.trim();
-    if (!text || busy) return;
+    if (!text || busyRef.current) return;
 
+    busyRef.current = true;
     setBusy(true);
     setInputValue('');
+    if (idleResetTimerRef.current !== undefined) {
+      window.clearTimeout(idleResetTimerRef.current);
+      idleResetTimerRef.current = undefined;
+    }
 
     const userTurn: MiniTurn = { id: `u_${Date.now()}`, role: 'user', text };
     const nextHistory = turns.slice(-5).map((t) => ({ role: t.role, text: t.text }));
     setTurns((prev) => [...prev, userTurn]);
+    stageRef.current?.setState('thinking');
 
     try {
       const res = await fetch('/api/chat', {
@@ -87,20 +119,36 @@ export function MiniChat() {
           vehicleName: lang === 'en' ? 'Your vehicle' : 'Tu vehículo',
         }),
       });
-      const data = (await res.json()) as { reply?: string };
+      const data = (await res.json()) as ZoraApiReply & { error?: string };
       const fallback =
         lang === 'en'
           ? 'Could not connect right now. You can also try the full app.'
           : 'No pude conectarme en este momento. Puedes probar también en la app completa.';
       const reply = res.ok && data.reply ? data.reply : fallback;
       setTurns((prev) => [...prev, { id: `a_${Date.now()}`, role: 'assistant', text: reply }]);
+
+      const nextState = res.ok && data.state ? data.state : 'idle';
+      stageRef.current?.setState(nextState);
+      if (res.ok && data.reaction && data.reaction !== 'none') {
+        stageRef.current?.triggerReaction(data.reaction);
+      }
+      if (nextState !== 'idle') {
+        idleResetTimerRef.current = window.setTimeout(() => {
+          idleResetTimerRef.current = undefined;
+          if (!busyRef.current) {
+            stageRef.current?.setState('idle');
+          }
+        }, 4500);
+      }
     } catch {
       const fallback =
         lang === 'en'
           ? 'Could not connect right now. Please try again in a few seconds.'
           : 'No pude conectarme en este momento. Intenta de nuevo en unos segundos.';
       setTurns((prev) => [...prev, { id: `a_${Date.now()}`, role: 'assistant', text: fallback }]);
+      stageRef.current?.setState('idle');
     } finally {
+      busyRef.current = false;
       setBusy(false);
     }
   };
@@ -110,44 +158,27 @@ export function MiniChat() {
     void sendMini(inputValue);
   };
 
-  const eyeStroke = busy ? '#8A4DFF' : '#4FE3F2';
-  const statusText =
-    lang === 'en'
-      ? busy
-        ? 'Thinking · Gemma 4'
-        : 'Idle · Gemma 4'
-      : busy
-        ? 'Pensando · Gemma 4'
-        : 'En reposo · Gemma 4';
+  const statusLabel =
+    lang === 'en' ? STATE_LABELS_EN[characterState] : STATE_LABELS[characterState];
 
   return (
     <div className="mini-chat-card">
       <div className="mini-chat-header">
         <div className="mini-chat-identity">
-          <svg className="mini-chat-eyes" viewBox="0 0 120 60" fill="none" aria-hidden="true">
-            <path
-              id="mini-eye-l"
-              d="M22 44 A16 16 0 1 1 45 44"
-              stroke={eyeStroke}
-              strokeWidth="5.5"
-              strokeLinecap="round"
-            />
-            <path
-              id="mini-eye-r"
-              d="M75 44 A16 16 0 1 1 98 44"
-              stroke={eyeStroke}
-              strokeWidth="5.5"
-              strokeLinecap="round"
-            />
-          </svg>
+          <ZoraStage
+            ref={stageRef}
+            compact
+            soundEnabled={false}
+            onStateChange={setCharacterState}
+          />
           <div>
             <div className="mini-chat-title">Zora Copilot</div>
             <div
               id="mini-status"
               className="mini-chat-status"
-              data-state={busy ? 'thinking' : 'idle'}
+              data-state={characterState}
             >
-              {statusText}
+              {statusLabel} · Gemma 4
             </div>
           </div>
         </div>
