@@ -37,3 +37,12 @@ Living checklist for the pure automotive bilingual landing page for `zora.jesusd
 - [x] Scenario: Chat with Gemma 4 (`POST /api/chat`) and persist maintenance memories in IndexedDB Garage Vault
 - [x] Scenario: Read the bilingual Manifesto (`/manifesto`) with automatic Dark and Light OS theme detection
 - [x] Scenario: Explore the aligned editorial About page (`/acerca-de`) with live Gemma 4 mini chat and `/en/` redirect
+
+---
+
+## Milestone 5: React Interactive Islands & Legacy Cleanup (`docs/features/03_react_interactive_islands.feature`)
+- [x] Scenario: Integrate `@astrojs/react` + React 19 and remove unused Tailwind CSS v4 dependencies
+- [x] Scenario: Migrate `/` interactivity to modular React islands (`ZoraApp`, `ZoraStage`, `ChatStream`, `ChatComposer`, `GarageVaultDrawer`, `useGarageVault`)
+- [x] Scenario: Migrate `/acerca-de` live mini chat to React (`MiniChat` + `src/styles/mini-chat.css`) with reactive ES/EN sync
+- [x] Scenario: Remove unused legacy landing components, translations, global stylesheet, and mockup images
+- [x] Scenario: Verify live browser hydration and interactivity across `/`, `/acerca-de`, and `/manifesto`

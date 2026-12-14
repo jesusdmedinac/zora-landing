@@ -228,6 +228,7 @@ const { currentPath = '/' } = Astro.props;
   }
 
   openers.forEach((btn) => btn.addEventListener('click', () => setSidebar(true)));
+  window.addEventListener('zora:open-sidebar', () => setSidebar(true));
   closeBtn?.addEventListener('click', () => setSidebar(false));
   backdrop?.addEventListener('click', () => setSidebar(false));
   window.addEventListener('keydown', (e) => {
